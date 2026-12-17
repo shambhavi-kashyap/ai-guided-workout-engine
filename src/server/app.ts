@@ -88,7 +88,6 @@ export function createApp(config: Config, transport: typeof fetch = fetch, cliTr
         return;
       }
       if (req.method !== 'GET') { json(res, 405, { error: 'Method not allowed.' }); return; }
-      // Explicit static roots only. No server source, .env, skill or filesystem routes.
       const file = path === '/' ? 'web/index.html' : decodeURIComponent(path.slice(1));
       if (!/^(web|shared)\/[a-zA-Z0-9/_-]+\.(js|css|html)$/.test(file)) { json(res, 404, { error: 'Not found.' }); return; }
       const root = await realpath(join(config.root, 'dist'));
