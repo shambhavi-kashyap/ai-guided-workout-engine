@@ -1,4 +1,3 @@
-// Defense in depth for accidental pasted credentials. Never a substitute for review.
 export function redact(text: string): string {
   return text.replace(/sk-[a-zA-Z0-9_-]{12,}/g, '[REDACTED]')
     .replace(/Bearer\s+[a-zA-Z0-9._-]{12,}/gi, 'Bearer [REDACTED]')
