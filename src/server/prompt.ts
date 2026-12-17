@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { OPENUI_LIBRARY } from '../shared/openui/openui-library.js';
-// AiRA-derived frontmatter loading for one local skill.
 export function parseFrontmatter(raw: string) {
   let name='',description=''; const stripped=raw.trimStart();
   if(!stripped.startsWith('---'))return {name,description,body:raw};
