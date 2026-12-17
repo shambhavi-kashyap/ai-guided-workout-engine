@@ -1,5 +1,3 @@
-// Deliberately small JSON Schema subset, shared by transport and UI validation.
-// All object fields are required; no additional properties can cross the boundary.
 export type Schema = {
   type?: 'object' | 'array' | 'string' | 'integer' | 'boolean' | 'null';
   properties?: Record<string, Schema>; required?: string[]; additionalProperties?: false;
