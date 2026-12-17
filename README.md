@@ -46,16 +46,17 @@ npm ci --ignore-scripts
 npm start
 ```
 
-Open http://127.0.0.1:4319 in your browser. Press Ctrl+C to stop the server. To use a custom port, set PORT in a local .env file (see .env.example).
+Open **`[http://127.0.0.1:4319](http://127.0.0.1:4319)`** in your browser. Press `Ctrl+C` to stop the server. To use a custom port, set `PORT` in a local `.env` file (see `.env.example`).
 
-Note: The app starts in Mock mode by default—no API keys or accounts are needed. Click Load wiring sample to inspect component examples, or try commands like /demo, next, back, and change value to 6.
+> **Note:** The app starts in **Mock mode** by default—no API keys or accounts are needed. Click **Load wiring sample** to inspect component examples, or try commands like `/demo`, `next`, `back`, and `change value to 6`.
 
-Development Notes
-Edits to prompts/ and skills/workout.md load automatically on the next request.
+### Development Notes
 
-Changes under src/ require a server restart and browser reload.
+* Edits to `prompts/` and `skills/workout.md` load automatically on the next request.
+* Changes under `src/` require a server restart and browser reload.
 
-Running Checks & Tests
+## Running Checks & Tests
+
 Run type/build checks:
 
 ```bash
@@ -69,10 +70,11 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-The Playwright suite spins up a dedicated mock server on port 4320. To use an already installed Chrome binary instead, set PLAYWRIGHT_CHROME_PATH to its absolute executable path.
+> The Playwright suite spins up a dedicated mock server on port `4320`. To use an already installed Chrome binary instead, set `PLAYWRIGHT_CHROME_PATH` to its absolute executable path.
 
-Project Structure
+## Project Structure
 
+```text
 ├── src/
 │   ├── shared/openui/   # Parser, component registry, validation, navigation, timers & serialization
 │   ├── web/             # Browser renderers and presentation layer
@@ -86,8 +88,9 @@ Project Structure
 ├── scripts/             # Utility and packaging scripts
 └── evidence/
     └── screenshots/     # UI screenshots and visual captures
+```
 
-Notes & Limitations
-Automated tests run against fake transports in Mock mode; live OpenAI and Claude API integrations have not been verified in this local harness.
+## Notes & Limitations
 
-Keep API credentials out of source files and local run exports.
+* Automated tests run against fake transports in Mock mode; live OpenAI and Claude API integrations have not been verified in this local harness.
+* Keep API credentials out of source files and local run exports.
