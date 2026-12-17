@@ -1,42 +1,87 @@
-# AiRA workout starter
+# AI-Guided Workout Engine
 
-A local browser harness derived from AiRA API and AiRA client code. Read the short assignment in [docs/EXERCISE.md](docs/EXERCISE.md).
+An interactive, AI-guided workout engine powered by a structured **OpenUI** rendering protocol, client-side state navigation, live workout timers, and a local browser test harness.
 
-## Run
+## Preview
 
-Requires Node.js 22.18 or later and npm. From this directory:
+| Start Screen | Active Workout State | Mobile View |
+| :---: | :---: | :---: |
+| <img src="evidence/screenshots/01-start.png" alt="Start Screen" width="280"/> | <img src="evidence/screenshots/02-workout-state.png" alt="Active Workout State" width="280"/> | <img src="evidence/screenshots/03-mobile.png" alt="Mobile View" width="160"/> |
 
-```sh
+## Overview
+
+This project implements an end-to-end guided workout flow where structured model outputs are parsed, validated, and rendered into interactive browser components. It runs locally with no external API keys required via a built-in mock transport, while supporting optional live model adapters.
+
+### Key Features
+
+* **Structured OpenUI Protocol:** Custom parser, component registry, schema validation, and serialization in `src/shared/openui/` for translating AI responses into UI components.
+* **Interactive Workout Flow:** Multi-step navigation (`next` / `back`), live state updates, and integrated workout timers.
+* **Skill-Driven Interaction:** Prompt context and workout interaction logic separated cleanly into `skills/workout.md` and `prompts/` so instructions hot-reload on the next request.
+* **Zero-Config Local Harness:** Runs out of the box in Mock mode (supporting `/demo`, `next`, `back`, and value updates) with optional adapter support for OpenAI and Claude.
+* **Automated E2E Verification:** Browser-level test coverage powered by Playwright against a local mock server.
+
+## Tech Stack
+
+* **Runtime & Language:** Node.js (22.18+), TypeScript
+* **Frontend:** Browser renderers & structured OpenUI components
+* **Testing:** Playwright
+
+## Getting Started
+
+### Prerequisites
+
+* [Node.js](https://nodejs.org/) `22.18` or later
+* `npm`
+
+### Run Locally
+
+```bash
 npm ci --ignore-scripts
 npm start
 ```
 
-Open http://127.0.0.1:4319. Stop with Ctrl+C. Change `PORT` in a local `.env` if needed.
+Open http://127.0.0.1:4319 in your browser. Press Ctrl+C to stop the server. To use a custom port, set PORT in a local .env file (see .env.example).
 
-The app starts in Mock and needs no account or key. **Load wiring sample** displays generic component examples. Mock accepts `/demo`, `next`, `back`, and `change value to 6`; it does not interpret the skill or arbitrary messages. Use your editor to change files. Prompt/skill edits load on the next request; source changes need a restart and browser reload.
+Note: The app starts in Mock mode by default—no API keys or accounts are needed. Click Load wiring sample to inspect component examples, or try commands like /demo, next, back, and change value to 6.
 
-## Files
+Development Notes
+Edits to prompts/ and skills/workout.md load automatically on the next request.
 
-- `skills/workout.md`: your interaction instructions.
-- `prompts/`: output protocol and current-turn context.
-- `src/shared/openui/`: parser, component registry, validation, navigation, timers and serialization.
-- `src/web/`: browser renderers and presentation.
-- `src/server/`: prompt loading, local HTTP server, mock and model adapters.
-- `examples/wiring.openui`: generic offline fixture.
+Changes under src/ require a server restart and browser reload.
 
-See [AiRA harness](docs/HARNESS.md) for the included plumbing and [runtime setup](docs/RUNTIMES.md) for optional model adapters.
+Running Checks & Tests
+Run type/build checks:
 
-## Check and package
-
-```sh
+```bash
 npm run check
-npx playwright install chromium
-npm run test:ui
-npm run package
 ```
 
-The browser checks start a mock server on port 4320. To use an installed Chrome instead, set `PLAYWRIGHT_CHROME_PATH` to its absolute executable path.
+Install Playwright Chromium and run the end-to-end UI test suite:
 
-Packaging writes `output/workout-source.zip` locally. It includes source and records changes against this starter's baseline; it excludes `.env`, dependencies, build output and repository history. It does not submit anything. Builder tools can export a local run; optional run JSON files can be placed in `runs/`. Keep credentials out of source and exports.
+```bash
+npx playwright install chromium
+npm run test:ui
+```
 
-The supplied tests exercise local harness behavior with fake transports. Live OpenAI and Claude requests have not been verified. This browser slice is not the production AiRA application.
+The Playwright suite spins up a dedicated mock server on port 4320. To use an already installed Chrome binary instead, set PLAYWRIGHT_CHROME_PATH to its absolute executable path.
+
+Project Structure
+
+├── src/
+│   ├── shared/openui/   # Parser, component registry, validation, navigation, timers & serialization
+│   ├── web/             # Browser renderers and presentation layer
+│   └── server/          # Prompt loading, local HTTP server, mock & model adapters
+├── skills/
+│   └── workout.md       # Guided workout interaction instructions
+├── prompts/             # Output protocol and current-turn context templates
+├── examples/
+│   └── wiring.openui    # Offline sample fixture demonstrating UI components
+├── tests/               # Playwright E2E and harness tests
+├── scripts/             # Utility and packaging scripts
+└── evidence/
+    └── screenshots/     # UI screenshots and visual captures
+
+Notes & Limitations
+Automated tests run against fake transports in Mock mode; live OpenAI and Claude API integrations have not been verified in this local harness.
+
+Keep API credentials out of source files and local run exports.
