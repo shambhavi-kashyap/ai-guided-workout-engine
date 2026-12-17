@@ -23,7 +23,6 @@ export async function liveTurn(request: RequestData, skill: string, config: Live
     if (signal.aborted) throw new PublicError('CANCELLED', 'The request was cancelled or timed out. Retry if needed.', 408);
     throw new PublicError('NETWORK', 'Could not reach the model provider. Check your connection and retry.');
   }
-  // Never expose provider error bodies, headers, keys, or raw malformed outputs.
   if (!response.ok) {
     const message = response.status === 401 ? 'The API key was rejected. Check the local .env file.'
       : response.status === 429 ? 'The provider rate or usage limit was reached. Check your account before retrying.'
