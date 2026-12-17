@@ -4,9 +4,15 @@ An interactive, AI-guided workout engine powered by a structured **OpenUI** rend
 
 ## Preview
 
-| Start Screen | Active Workout State | Mobile View |
-| :---: | :---: | :---: |
-| <img src="evidence/screenshots/01-start.png" alt="Start Screen" width="280"/> | <img src="evidence/screenshots/02-workout-state.png" alt="Active Workout State" width="280"/> | <img src="evidence/screenshots/03-mobile.png" alt="Mobile View" width="160"/> |
+| Start Screen | Active Workout State |
+| :---: | :---: |
+| <img src="evidence/screenshots/01-start.png" alt="Start Screen" width="420"/> | <img src="evidence/screenshots/02-workout-state.png" alt="Active Workout State" width="420"/> |
+
+<details>
+<summary><strong>View Mobile Layout</strong></summary>
+<br>
+<img src="evidence/screenshots/03-mobile.png" alt="Mobile View" width="280"/>
+</details>
 
 ## Overview
 
