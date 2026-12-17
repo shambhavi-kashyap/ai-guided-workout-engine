@@ -14,8 +14,7 @@
     "lint": "node scripts/lint.mjs",
     "test": "npm run build && node --test --test-timeout=10000 tests/*.test.mjs",
     "test:ui": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm test",
-    "package": "node scripts/package.mjs"
+    "check": "npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
     "@playwright/test": "1.56.0",
