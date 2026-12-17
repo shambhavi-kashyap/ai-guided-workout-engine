@@ -2,7 +2,6 @@ import { el, button } from './dom.js';
 import type { StatementNode } from '../shared/openui/openui-model.js';
 import type { TimerLedger } from '../shared/openui/timer-store.js';
 export type Context = { send: (text:string)=>void; timers: TimerLedger; timerAction: (id:string, action:'start'|'pause'|'reset'|'finish')=>void; updates: (()=>void)[]; paused: boolean };
-// Trusted DOM ports of the source component signatures; no model-generated code.
 export const renderers: Record<string,(node:StatementNode,context:Context)=>HTMLElement> = {
   Text: ({props:p}) => el(p.variant==='title'?'h3':p.variant==='subtitle'?'h4':'p',String(p.text),'block block-'+String(p.variant??'body')),
   Keyword: ({props:p}) => {const n=el('div','','keyword');n.append(el('strong',String(p.text)));if(p.caption)n.append(el('p',String(p.caption)));return n;},
