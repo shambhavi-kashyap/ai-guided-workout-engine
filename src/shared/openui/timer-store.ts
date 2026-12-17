@@ -1,5 +1,4 @@
-// Adapted from selected AiRA code; see docs/HARNESS.md.
-// Geometry/flight/theme/react subscription fields removed; injected clock and simulation added.
+
 export type TimerStatus = 'stopped' | 'running' | 'paused' | 'done';
 export type TimerFields = { label: string; seconds: number };
 export type TimerListEntry = TimerFields & { id: string; remaining: number; status: TimerStatus };
