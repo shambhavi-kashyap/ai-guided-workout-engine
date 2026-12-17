@@ -1,4 +1,3 @@
-// Adapted from selected AiRA code; see docs/HARNESS.md.
 import type { StatementSpec } from "./openui-model.js";
 export const OPENUI_LIBRARY = {
   Screens: { args: ["screens", "cursor"], required: 1, childArg: "screens" },
