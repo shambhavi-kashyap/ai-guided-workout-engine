@@ -1,17 +1,5 @@
-// Adapted from selected AiRA code; see docs/HARNESS.md.
 import type { TimerStatus } from "./timer-store.js";
 
-/**
- * WHAT THE READER DID, in the words the model will read.
- *
- * Plain English on purpose: these lines are model context, not a machine-parsed
- * event object, and they go up on the next turn's `client_events`. Kept in one
- * place because the phrasing is a small client/backend contract — she is asked to
- * reason about "Now on step 3 of 6 — Rest timer", so the sentence has to mean
- * the same thing every time it is written.
- */
-
-/** A duration as it should appear in the event trail. */
 export const durationPhrase = (seconds: number): string => {
   const total = Math.max(0, Math.round(seconds));
   const minutes = Math.floor(total / 60);
@@ -71,7 +59,6 @@ export interface ClientTimerSnapshot {
   status: TimerStatus;
 }
 
-/** The one event produced by a timer's state transition, if any. */
 export const timerTransitionEvent = (
   previous: ClientTimerSnapshot | undefined,
   current: ClientTimerSnapshot,
@@ -94,8 +81,6 @@ export const timerTransitionEvent = (
   return null;
 };
 
-/** Removing a live or paused timer is Stop; removing an acknowledged one is
- *  quiet. */
 export const timerRemovedEvent = (
   previous: ClientTimerSnapshot,
 ): string | null => {
