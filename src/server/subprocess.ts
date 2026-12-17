@@ -8,7 +8,6 @@ export type SpawnProcess = (binary: string, args: string[], options: SpawnOption
 export type ProcessTransport = (invocation: Invocation, signal: AbortSignal, inspectLine?: (line: string) => void) => Promise<ProcessResult>;
 
 const nativeSpawn: SpawnProcess = (binary, args, options) => spawn(binary, args, options);
-// No shell expansion, no prompt in argv, bounded output, and a fresh process group.
 export function subprocess(spawnProcess: SpawnProcess = nativeSpawn): ProcessTransport {
   return (invocation, signal, inspectLine) => new Promise((resolve, reject) => {
     if (signal.aborted) { reject(new PublicError('CANCELLED', 'Reply cancelled.', 408)); return; }
